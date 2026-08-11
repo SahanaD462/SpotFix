@@ -1,0 +1,4 @@
+Feedback for Spotfix:
+1. Add comment or description section for admin- to update the users on what measures have been taken to resolve the problem.
+2. After submission of an issue, display "submitted successfully" as users do not know whether their issue has submitted or not because it directly redirects to the homepage.
+3. Assign high priority for safety.

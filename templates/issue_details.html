@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Issue Details | SpotFix</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .admin-update {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            border-radius: 10px;
+        }
+        .status-form label {
+    font-weight: bold;
+    color: #374151;
+}
+
+.status-form textarea {
+    width: 100%;
+    max-width: 600px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.status-form textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+}
+
+        .admin-update h3 {
+            margin-bottom: 10px;
+            color: #3730a3;
+            font-size: 18px;
+        }
+
+        .admin-update p {
+            color: #374151;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .ticket {
+            color: #4f46e5;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .meta {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin: 25px 0;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .category {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .section {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 25px;
+            margin-top: 25px;
+        }
+
+        .section h3 {
+            margin-bottom: 10px;
+        }
+
+        .section p {
+            color: #6b7280;
+        }
+
+        .status-form {
+            margin-top: 20px;
+        }
+
+        select {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .button {
+            padding: 10px 18px;
+            margin-left: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        Spot<span>Fix</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/admin">Admin Dashboard</a>
+
+        <a href="/issues">My Issues</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <a href="/admin" class="back">
+        ← Back to Admin Dashboard
+    </a>
+
+
+    <div class="card">
+
+        <div class="ticket">
+
+            SPF-{{ "%04d"|format(issue["id"]) }}
+
+        </div>
+
+
+        <h1>
+
+            {{ issue["title"] }}
+
+        </h1>
+
+
+        <div class="meta">
+
+            📍 {{ issue["location"] }}
+
+            {% if issue["reported_at"] %}
+
+                &nbsp; • &nbsp;
+
+                🕒 {{ issue["reported_at"] }}
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="tags">
+
+
+            <span class="tag category">
+
+                {{ issue["category"] }}
+
+            </span>
+
+
+            {% if issue["priority"] == "HIGH" %}
+
+                <span class="tag high">
+
+                    🔴 HIGH PRIORITY
+
+                </span>
+
+            {% elif issue["priority"] == "MEDIUM" %}
+
+                <span class="tag medium">
+
+                    🟡 MEDIUM PRIORITY
+
+                </span>
+
+            {% else %}
+
+                <span class="tag low">
+
+                    🟢 LOW PRIORITY
+
+                </span>
+
+            {% endif %}
+
+
+            <span class="tag status">
+
+                {{ issue["status"] }}
+
+            </span>
+
+
+        </div>
+
+
+        <div class="section">
+
+            <h3>Description</h3>
+
+            <p class="description">
+
+                {{ issue["description"] }}
+
+            </p>
+
+        </div>
+        {% if issue["admin_comment"] %}
+
+    <div class="admin-update">
+
+        <h3>📢 Admin Update</h3>
+
+        <p>
+            {{ issue["admin_comment"] }}
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+        <div class="section">
+
+    <h3>Update Issue</h3>
+
+    <p>
+        Update the status and optionally provide information about the action taken.
+    </p>
+
+    <form
+        class="status-form"
+        action="/admin/update/{{ issue['id'] }}"
+        method="POST"
+    >
+
+        <label for="status">
+            Status
+        </label>
+
+        <br><br>
+
+        <select name="status" id="status">
+
+            <option value="Pending"
+                {% if issue["status"] == "Pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="In Progress"
+                {% if issue["status"] == "In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Resolved"
+                {% if issue["status"] == "Resolved" %}selected{% endif %}>
+                Resolved
+            </option>
+
+        </select>
+
+
+        <br><br>
+
+        <label for="admin_comment">
+            Update / Resolution Comment
+        </label>
+
+        <br><br>
+        <br><br>
+
+<label for="assigned_to">
+    Assigned To
+</label>
+
+<br><br>
+
+<select name="assigned_to" id="assigned_to">
+
+    <option value=""
+        {% if not issue["assigned_to"] %}selected{% endif %}>
+        Not Assigned
+    </option>
+
+    <option value="Electrical"
+        {% if issue["assigned_to"] == "Electrical" %}selected{% endif %}>
+        Electrical
+    </option>
+
+    <option value="Maintenance"
+        {% if issue["assigned_to"] == "Maintenance" %}selected{% endif %}>
+        Maintenance
+    </option>
+
+    <option value="IT Support"
+        {% if issue["assigned_to"] == "IT Support" %}selected{% endif %}>
+        IT Support
+    </option>
+
+    <option value="Housekeeping"
+        {% if issue["assigned_to"] == "Housekeeping" %}selected{% endif %}>
+        Housekeeping
+    </option>
+
+    <option value="Library"
+        {% if issue["assigned_to"] == "Library" %}selected{% endif %}>
+        Library
+    </option>
+
+    <option value="Administration"
+        {% if issue["assigned_to"] == "Administration" %}selected{% endif %}>
+        Administration
+    </option>
+
+</select>
+
+<br><br>
+
+<label for="admin_comment">
+    Update / Resolution Comment
+</label>
+
+<br><br>
+
+<textarea
+    name="admin_comment"
+    id="admin_comment"
+    rows="5"
+    placeholder="Describe the measures taken or provide an update for the student..."
+>{{ issue["admin_comment"] or "" }}</textarea>
+
+
+        <br><br>
+
+        <button type="submit" class="button">
+            Update Issue
+        </button>
+
+    </form>
+
+</div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

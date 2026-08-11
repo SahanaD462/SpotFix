@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Issues | SpotFix</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .flash-message {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 14px 18px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flash-message button {
+    border: none;
+    background: transparent;
+    color: #166534;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 20px;
+}
+        .delete-button {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 10px;
+    padding: 8px 14px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+        .assigned {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+        .admin-update {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+            border-left: 4px solid #4f46e5;
+            border-radius: 8px;
+        }
+
+        .admin-update h3 {
+             margin-bottom: 8px;
+             color: #3730a3;
+             font-size: 16px;
+        }
+
+        .admin-update p {
+             color: #374151;
+             line-height: 1.5;
+        }
+        .view-details {
+             display: inline-block;
+              margin-top: 10px;
+             color: #4f46e5;
+             text-decoration: none;
+             font-size: 13px;
+             font-weight: bold;
+        }
+
+        .view-details:hover {
+             text-decoration: underline;
+        }
+
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #6b7280;
+        }
+
+        .issue-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.issue-top {
+    margin-bottom: 18px;
+}
+
+.issue-title {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.issue-meta {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.view-details {
+    display: inline-block;
+    margin-top: 5px;
+    color: #4f46e5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.view-details:hover {
+    text-decoration: underline;
+}
+
+.location {
+    color: #4b5563;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+        .issue-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .issue-title {
+            font-size: 21px;
+            font-weight: bold;
+        }
+        .issue-meta {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+        .location {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #4b5563;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .empty p {
+            color: #6b7280;
+            margin: 15px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+            <div class="flash-message" id="flash-message">
+
+                <span>✅ {{ message }}</span>
+
+                <button type="button" onclick="closeFlash()">
+                    ✕
+                </button>
+
+            </div>
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <nav>
+
+        <div class="logo">
+            Spot<span>Fix</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/report">
+                Report Issue
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="heading">
+
+            <h1>My Issues</h1>
+
+            <p>
+                Track the problems you've reported.
+            </p>
+
+        </div>
+
+
+        {% if issues %}
+
+           {% for issue in issues %}
+
+    <div class="issue-card">
+
+        <div class="issue-top">
+
+            <div class="issue-title">
+                {{ issue["title"] }}
+            </div>
+
+            <div class="issue-meta">
+               <div class="issue-meta">
+
+    SPF-{{ "%04d"|format(issue["id"]) }}
+
+    {% if issue["reported_at"] %}
+        &nbsp; • &nbsp;
+        🕒 Reported: {{ issue["reported_at"] }}
+    {% endif %}
+
+    
+
+</div>
+            </div>
+
+            <a
+                href="/issue/{{ issue['id'] }}"
+                class="view-details"
+            >
+                View Details →
+            </a>
+            <form
+    action="/issue/delete/{{ issue['id'] }}"
+    method="POST"
+    style="display: inline;"
+    onsubmit="return confirm('Are you sure you want to delete this issue?');"
+>
+    <button type="submit" class="delete-button">
+        Delete Issue
+    </button>
+</form>
+
+        </div>
+
+
+        <div class="location">
+            📍 {{ issue["location"] }}
+        </div>
+
+
+        <div class="description">
+            {{ issue["description"] }}
+        </div>
+
+
+        {% if issue["admin_comment"] %}
+
+            <div class="admin-update">
+
+                <h3>📢 Admin Update</h3>
+
+                <p>
+                    {{ issue["admin_comment"] }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="tags">
+
+            <span class="tag">
+                {{ issue["category"] }}
+            </span>
+
+
+            {% if issue["priority"] == "HIGH" %}
+
+                <span class="tag priority-high">
+                    🔴 HIGH PRIORITY
+                </span>
+
+            {% elif issue["priority"] == "MEDIUM" %}
+
+                <span class="tag priority-medium">
+                    🟡 MEDIUM PRIORITY
+                </span>
+
+            {% else %}
+
+                <span class="tag priority-low">
+                    🟢 LOW PRIORITY
+                </span>
+
+            {% endif %}
+
+
+            <span class="tag status">
+                {{ issue["status"] }}
+            </span>
+            {% if issue["assigned_to"] %}
+
+    <span class="tag assigned">
+        👤 Assigned to: {{ issue["assigned_to"] }}
+    </span>
+
+{% endif %}
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+
+        {% else %}
+
+            <div class="empty">
+
+                <h2>No issues reported yet.</h2>
+
+                <p>
+                    Found something that needs fixing?
+                </p>
+
+                <a href="/report" class="button">
+                    Report an Issue
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+<script>
+    function closeFlash() {
+        const message = document.getElementById("flash-message");
+
+        if (message) {
+            message.remove();
+        }
+    }
+
+    setTimeout(closeFlash, 3000);
+</script>
+</body>
+
+</html>
